@@ -1,0 +1,589 @@
+<<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminarski rad: Umjetne neuronske mreže i Deep Learning</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-left: 5px solid #2980b9;
+            padding-left: 10px;
+            margin-top: 40px;
+        }
+
+        .info-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #fff;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        .image-placeholder {
+            background: #e2e2e2;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #bbb;
+            margin: 20px 0;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p>Sveučilište u Zagrebu</p>
+        <p><strong>Prirodoslovno-matematički fakultet</strong></p>
+        <h1>Umjetne neuronske mreže i Deep Learning</h1>
+        <p>Seminar - Odabrane teme iz računarstva</p>
+        <p>Elena Grnčarovski, Iva Sikirić, Lara Zovko</p>
+    </header>
+
+    <nav style="background-color: #f8f9fa; padding: 25px; border: 1px solid #dee2e6; border-radius: 10px; margin-bottom: 40px; font-family: sans-serif;">
+    <h3 style="margin-top: 0; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">Sadržaj seminara:</h3>
+    <ul style="list-style-type: none; padding-left: 0;">
+        <li style="margin: 10px 0;"><a href="#motivacija" style="text-decoration: none; color: #2980b9; font-weight: bold;">1. Motivacija</a></li>
+        <li style="margin: 10px 0;"><a href="#sto-je-dl" style="text-decoration: none; color: #2980b9; font-weight: bold;">2. Što su umjetne neuronske mreže i deep learning?</a></li>
+        <li style="margin: 10px 0;"><a href="#bioloske-mreze" style="text-decoration: none; color: #2980b9; font-weight: bold;">3. Biološke neuronske mreže</a></li>
+        <li style="margin: 10px 0;"><a href="#kako-radi-unm" style="text-decoration: none; color: #2980b9; font-weight: bold;">4. Kako radi umjetna neuronska mreža?</a></li>
+        <li style="margin: 10px 0;"><a href="#povijest" style="text-decoration: none; color: #2980b9; font-weight: bold;">5. Povijest razvoja umjetnih neuronskih mreža</a></li>
+        <li style="margin: 10px 0;"><a href="#vrste-mreza" style="text-decoration: none; color: #2980b9; font-weight: bold;">6. Vrste neuronskih mreža</a></li>
+        <li style="margin: 10px 0;"><a href="#ucenje-mreze" style="text-decoration: none; color: #2980b9; font-weight: bold;">7. Učenje neuronske mreže</a></li>
+        <li style="margin: 10px 0;"><a href="#primjena" style="text-decoration: none; color: #2980b9; font-weight: bold;">8. Primjene deep learninga</a></li>
+        <li style="margin: 10px 0;"><a href="#prednosti-nedostaci" style="text-decoration: none; color: #2980b9; font-weight: bold;">9. Prednosti i nedostatci</a></li>
+        <li style="margin: 10px 0;"><a href="#buducnost" style="text-decoration: none; color: #2980b9; font-weight: bold;">10. Budućnost deep learninga</a></li>
+        <li style="margin: 10px 0;"><a href="#zakljucak" style="text-decoration: none; color: #2980b9; font-weight: bold;">11. Zaključak</a></li>
+        <li style="margin: 10px 0;"><a href="#literatura" style="text-decoration: none; color: #2980b9; font-weight: bold;">12. Literatura</a></li>
+    </ul>
+</nav>
+
+<section id="motivacija">
+    <h2>1. Motivacija</h2>
+    <div class="info-box">
+        <p>
+            Računala danas mogu obrađivati ogromnu količinu podataka, no to se i dalje ne može mjeriti s obrađivanjem
+            podataka koje se događa u živčanom sustavu, tj. ljudskom mozgu. Ljudska inteligencija zaslužna je,
+            između ostalog, za sposobnost učenja i prilagođavanja, sposobnost generaliziranja, razumijevanje
+            pogrešaka i nepotpunih informacija te sposobnost istovremenog odvijanja mnogih operacija. Zato mnogi
+            znastvenici rade na razvijanju umjetne inteligencije koja bi oponašala rad ljudskog mozga i time ubrzala
+            i poboljšala rad u mnogim područjima.
+        </p>
+    </div>
+</section>
+
+<section id="sto-je-dl">
+    <h2>2. Što su umjetne neuronske mreže i deep learning?</h2>
+    <div class="info-box">
+        <p>
+            <b>Strojno učenje</b> područje je računalstva koje se bavi razvijanjem algoritama koji samostalno uče iz
+            podataka. Dakle, računala nisu programirana za pojedinu vrstu zadataka, nego prepoznaju obrasce i donose
+            odluke za njihovo riješavanje.
+        </p>
+        <p>
+            <b>Duboko učenje</b> (Deep Learning) podvrsta je strojnog učenja koja analizira podatke i prepoznaje obrasce pomoću složenih
+            struktura neuronskih mreža s više slojeva (duboke neuronske mreže).
+        </p>
+        <p>
+            <b>Umjetne neuronske mreže</b> računalni su modeli koji pokušavaju imitirati strukturu ljudskog mozga.
+        </p>
+    </div>
+</section>
+
+<section id="bioloske-mreze">
+    <h2>3. Biološke neuronske mreže</h2>
+    <div class="info-box">
+        <p>
+            Koncept neuronske mreže temelji se na povezivanju mnogo jedinica koje međusobno komuniciraju prenoseći informacije. 
+            S obzirom na to da je umjetna neuronska mreža nastala oponašanjem prirode, u nastavku je ukratko objašnjen model biološke neuronske mreže. 
+            Biološka neuronska mreža sastoji se od živčanih stanica koje se nazivaju neuroni. 
+            Ljudski mozak sadrži oko 10<sup>11</sup> neurona raznih vrsta te je svaki neuron povezan s oko 10<sup>4</sup> drugih neurona. 
+        </p>
+        <p>
+            Neuron se sastoji od tri glavna dijela: tijela stanice, dendrita i aksona. 
+            Dendriti primaju impulse, tijelo neurona ih obrađuje, a akson prenosi impulse drugim neuronima. 
+            Veze između neurona nazivaju se sinapse. Kada neuron primi signal od drugih neurona, generira električni impuls koji se prenosi dalje kroz mrežu. 
+            Snaga veza između neurona može se mijenjati, što omogućuje učenje i prilagođavanje. 
+            Ta sposobnost jačanja i slabljenja veza naziva se sinaptička plastičnost i temelj je ljudskog učenja i pamćenja.
+        </p>
+
+        <div class="bio">
+            <figure style="text-align: center; margin: 20px auto;">
+                <img src="bio.png" alt="Biološki neuron" style="max-width: 100%; height: auto; border: 1px solid #ddd; padding: 5px;">
+                <figcaption style="font-style: italic; color: #555; margin-top: 10px;">
+                    Slika 1. Biološki neuron 
+                    <small>(Izvor: <a href="http://silverstripe.fkit.hr/kui/assets/Uploads/Osvjezimo-znanje-219-220.pdf" style="color: #2980b9; text-decoration: none;">URL</a>)</small>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section id="kako-radi-unm">
+    <h2>4. Kako radi umjetna neuronska mreža?</h2>
+    <div class="info-box">
+        <p>
+            Prvi znanstveni rad o umjetnim neuronskim mrežama objavili su neurofiziolog W. McCulloch i matematičar W. Pitts 1943. godine. 
+            U svom radu predstavili su pojednostavljen model neurona (model TLU).
+        </p>
+        <p>
+            Umjetna neuronska mreža sastoji se od ulaznog, skrivenog i izlaznog sloja. Duboku neuronsku mrežu, tj. algoritam dubokog učenja čini velik broj slojeva. 
+            Ulazni sloj prima vrijednosti ulaznih podataka. U sinaptičkoj fazi ulazni signal množi se težinskim koeficijentom. Nakon toga, signali se zbrajaju, 
+            a dobivenom zbroju pribraja se bias. Bias je dodatni parametar koji omogućuje neuronu da pomakne aktivacijsku funkciju ulijevo ili udesno, čime se preciznije kontrolira 
+            kada će se neuron „aktivirati”, neovisno o samim ulazima. Težinski koeficijenti imaju ulogu sličnu dendritima u biološkom neuronu, dok bias predstavlja razinu osjetljivosti 
+            na podražaja samog neurona.
+        </p>
+        <p>
+            Skriveni sloj obrađuje ove vrijednosti primjenom funkcije zbrajanja, čime se dobiva interna aktivacija neurona. 
+            Ako je ukupni zbroj veći od zadanog praga, aktivacijska funkcija generira izlazni signal.
+        </p>
+
+        <div class="um">
+            <figure style="text-align: center; margin: 20px auto;">
+                <img src="umjetni.jpg" alt="Umjetni neuron" style="max-width: 100%; height: auto; border: 1px solid #ddd; padding: 5px;">
+                <figcaption style="font-style: italic; color: #555; margin-top: 10px;">
+                    Slika 2. Umjetni neuron 
+                    <small>(Izvor: <a href="https://www.sumfak.unizg.hr/~botanika/projekt02123/ann.htm" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a>)</small>
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="um mod">
+            <figure style="text-align: center; margin: 20px auto;">
+                <img src="model.jfif" alt="Umjetna neuronska mreža" style="max-width: 100%; height: auto; border: 1px solid #ddd; padding: 5px;">
+                <figcaption style="font-style: italic; color: #555; margin-top: 10px;">
+                    Slika 3. Umjetna neuronska mreža 
+                    <small>(Izvor: <a href="https://www.fer.unizg.hr/_download/repository/UI_12_UmjetneNeuronskeMreze.pdf" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a>)</small>
+                </figcaption>
+            </figure>
+        </div>
+
+        <div style="margin: 20px 0; overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-family: sans-serif; background-color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <thead>
+                    <tr style="background-color: #2980b9; color: white; text-align: left;">
+                        <th style="padding: 12px; border: 1px solid #ddd;">Funkcija</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Biološki neuron</th>
+                        <th style="padding: 12px; border: 1px solid #ddd;">Umjetni neuron</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Prijem signala</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Dendriti:</strong> Primaju ulazne signale (podražaje) iz drugih stanica putem sinaptičkih veza.</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Ulazi i težine:</strong> Prima ulazne podatke koji se množe s težinskim koeficijentima (određuju važnost ulaza).</td>
+                    </tr>
+                    <tr style="background-color: #f2f2f2;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Obrada i prag</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Tijelo stanice:</strong> Obrađivanje signala.</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Suma i Bias:</strong> Računa se otežani zbroj ulaza kojem se dodaje bias (unutarnji prag osjetljivosti).</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Prijenos signala</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Akson:</strong> Dugački nastavak putem kojeg električni impuls putuje (akcijski potencijal) prema van.</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Aktivacijska funkcija:</strong> Matematička funkcija koja odlučuje kakav će biti konačni izlaz.</td>
+                    </tr>
+                    <tr style="background-color: #f2f2f2;">
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold; background-color: #f9f9f9;">Slanje signala</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Sinapse:</strong> Mjesta gdje se signal prenosi na dendrite sljedećih neurona.</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Izlaz:</strong> Dobivena vrijednost šalje se kao ulaz u neurone sljedećeg sloja mreže.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align: center; font-style: italic; font-size: 0.9em; color: #666; margin-top: 10px;">
+                Tablica 1. Usporedba bioloških i umjetnih neurona
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="povijest">
+    <h2>5. Povijest razvoja umjetnih neuronskih mreža</h2>
+    <div class="info-box">
+        <h3>Percepton</h3>
+        <p>
+            Već spomenuti W. McCulloch i W. Pitts napravili su prvi model umjetnog neurona koji je postao temeljem za daljni razvoj. 
+            Frank Rosenblatt je 1958. godine razvio prvi konkretan algoritam koji je mogao učiti iz podataka (Percepton). Bio je to algoritam dizajniran za prepoznavanje slika, 
+            koji je mogao samostalno prilagođavati svoje težinske koeficijente kako bi ispravno klasificirao ulaze. 
+            Iako je to bio veliki uspjeh, kasnije se pokazalo da „jednoslojni“ perceptron ne može riješiti složenije logičke probleme.
+        </p>
+
+        <h3>Višeslojne mreže</h3>
+        <p>
+            Znanstvenici su počeli uvoditi skrivene slojeve između ulaza i izlaza kako bi poboljšali prethodni model. 
+            Tako su nastale višeslojne neuronske mreže (Multilayer Perceptrons - MLP). Dodavanjem tih slojeva, mreži je omogućeno da prepoznaje 
+            složenije obrazasce i nelinearne odnose u podacima, što je bio ključni korak prema onome što danas nazivamo duboko učenje (deep learning).
+        </p>
+
+        <h3>Backpropagation (algoritam povratne veze)</h3>
+        <p>
+            Sredinom 1980-ih javlja se algoritam Backpropagation. Taj algoritam izračunava razliku između dobivenog i očekivanog rezultata (pogrešku) te tu 
+            informaciju šalje natrag kroz mrežu, precizno prilagođavajući težine i biase u svakom sloju. Time je postignuta visoka točnost u predviđanju.
+        </p>
+
+        <h3>GPU revolucija</h3>
+        <p>
+            Iako su algoritmi postojali desetljećima, za moderne mreže bila je potrebna dostupnost ogromnih količina podataka te pojava iznimno snažnog hardvera. 
+            Preokret se dogodio 2010-ih s GPU revolucijom. Grafičke procesorske jedinice (GPU) pokazale su se idealnima za paralelno izvođenje milijuna matematičkih 
+            operacija potrebnih neuronima. To je omogućilo učenje masivnih mreža na milijunima slika ili tekstova, što je dovelo do današnjih alata poput ChatGPT-a i naprednih sustava za prepoznavanje lica.
+        </p>
+    </div>
+</section>
+
+<section id="vrste-mreža">
+    <h2>6. Vrste neuronskih mreža</h2>
+    <div class="info-box">
+        <p>
+            Postoje različite arhitekture neuronskih mreža, od kojih je svaka optimizirana za određenu vrstu podataka ili zadataka.
+        </p>
+
+        <h3>Feedforward neuronske mreže (FNN)</h3>
+        <p>
+            FNN je najjednostavniji tip umjetne neuronske mreže. Kod njih se informacija kreće samo u jednom smjeru, tj. od ulaznog sloja, preko skrivenih slojeva, do izlaznog sloja. U ovoj arhitekturi nema petlji ni povratnih veza, što znači da mreža nema mogućnost "pamćenja" prethodnih informacija, nego svaki ulaz obrađuje zasebno, bez obzira na ranije podatke.
+        </p>
+
+        <h3>Konvolucijske neuronske mreže (CNN)</h3>
+        <p>
+            CNN su posebna vrsta neuronskih mreža namijenjena obradi podataka koji imaju strukturu mreže, 
+            ponajprije digitalnih slika. Umjesto analize svakog piksela pojedinačno, koriste filtre za otkrivanje obrazaca poput rubova, 
+            oblika i tekstura. Zbog toga imaju ključnu ulogu u suvremenom računalnom vidu, prepoznavanju lica te medicinskoj dijagnostici na temelju radioloških snimki.
+        </p>
+
+        <h3>Rekurentne neuronske mreže (RNN)</h3>
+        <p>
+            Za razliku od feedforward neuronskih mreža, RNN imaju povratne veze koje im omogućuju da pamte prethodne informacije. 
+            Zbog toga su pogodne za podatke kod kojih je važan redoslijed, poput vremenskih serija (npr. promjena cijena ili temperature) ili 
+            govora. Međutim, kod dugih nizova podataka mogu imati poteškoća jer ne mogu zadržati informacije kroz duže vrijeme.
+        </p>
+
+        <h3>LSTM (Long Short-Term Memory)</h3>
+        <p>
+            LSTM je napredna vrsta RNN-a dizajnirana upravo da riješi problem zaboravljanja informacija u dugim nizovima. 
+            Zbog svoje specifične strukture, LSTM može odlučiti koju informaciju treba zapamtiti, a koju odbaciti. 
+            Zbog toga su dugo bili standard za strojno prevođenje i generiranje teksta prije pojave arhitekture Transformer.
+        </p>
+
+        <h3>Transformeri</h3>
+        <p>
+            Transformeri su jedna od najnaprednijih arhitektura za obradu prirodnog jezika. Za razliku od RNN koje podatke obrađuju redom, 
+            oni koriste mehanizam “pažnje” (<em>attention</em>) koji im omogućuje da istovremeno analiziraju sve dijelove rečenice ili teksta.
+            Zbog toga su brži i bolje razumiju kontekst. Na ovoj arhitekturi temelje se moderni modeli poput 
+            ChatGPT-a (GPT – Generative Pre-trained Transformer).
+        </p>
+    </div>
+</section>
+
+<section id="ucenje-mreze">
+    <h2>7. Učenje neuronske mreže</h2>
+    <div class="info-box">
+        <p>
+            Učenje neuronske mreže temeljni je proces u umjetnoj inteligenciji kojim mreža pronalazi veze 
+            između ulaznih i izlaznih varijabli kako bi modelirala okolinu u kojoj radi. Proces učenja odvija se kroz nekoliko važnih koraka:
+        </p>
+
+        <h4>Forward propagation</h4>
+        <p>
+            Prvi korak u učenju neuronske mreže naziva se forward propagation. U ovom procesu mreža još ne uči, 
+            nego samo izračunava procjenu na temelju trenutnih vrijednosti težina. <br><br>
+            Na početku, podaci ulaze u mrežu u obliku brojeva, a zatim svaki neuron u prvom sloju te vrijednosti uzima i množi ih s pripadajućim 
+            težinama koje određuju koliko je svaki dio informacije važan. Nakon toga se ti rezultati zbrajaju i dobiva se jedna nova vrijednost 
+            koja predstavlja izlaz tog neurona. <br><br>
+            Ta se nova vrijednost zatim prosljeđuje u sljedeći sloj, gdje se isti postupak ponavlja - ponovno se kombinira s novim težinama, obrađuje i šalje dalje kroz mrežu. <br><br>
+            Na kraju tog procesa, u zadnjem sloju mreže, dobiva se konačni izlaz koji predstavlja predikciju modela. Forward propagation ne uključuje učenje ili mijenjanje mreže, nego samo računa rezultat na temelju postojećih težina.
+        </p>
+
+        
+
+        <h4>Izračun pogreške (Loss function)</h4>
+        <p>
+            Nakon što mreža napravi procjenu, potrebno je odrediti koliko je ona točna. 
+            To se radi pomoću funkcije pogreške (loss function). Funkcija pogreške uspoređuje stvarni rezultat i predviđeni rezultat. 
+            Ako je stvarni rezultat 1, a mreža predvidi 0.8, razlika između te dvije vrijednosti predstavlja pogrešku.
+        </p>
+        
+        <p>Jedna od jednostavnijih formula za izračun pogreške je:</p>
+    
+                     <div style="text-align: center; font-size: 1.5em; margin: 20px 0; font-family: 'Times New Roman', serif; font-style: italic;">
+                         E = (y - ŷ)<sup>2</sup>
+                    </div>
+
+                     <p>gdje je:</p>
+                         <ul>
+                             <li>y: stvarna vrijednost</li>
+                             <li>ŷ: predikcija mreže</li>
+                         </ul>
+
+        <p>Što je vrijednost pogreške manja, to je mreža uspješnija u učenju.</p>
+
+        <h4>Backpropagation</h4>
+        <p>
+            Backpropagation je proces koji slijedi nakon izračuna pogreške te je ovo najvažniji dio procesa učenja neuronske mreže.
+            U ovom koraku mreža analizira koliko je svaki pojedini neuron i njegova težina doprinijela ukupnoj pogrešci. Pogreška se širi od izlaznog sloja prema ulaznom sloju, pri čemu se računaju derivacije funkcije pogreške u odnosu na težine.
+        </p>
+        <p>
+            Cilj backpropagationa je odrediti koje težine treba promijeniti i za koliko kako bi se smanjila pogreška. Bez ovog procesa mreža ne bi mogla učiti iz svojih pogrešaka.
+        </p>
+
+        <h4>Gradient descent</h4>
+        <p>
+            Nakon što mreža zna gdje je pogriješila, slijedi prilagodba težina pomoću metode gradijentnog spusta. Gradijentni spust je optimizacijska metoda koja postupno smanjuje pogrešku prilagođavanjem težina.
+        </p>
+
+        <p>Formula za ažuriranje težina glasi:</p>
+    
+    <div style="text-align: center; font-size: 1.4em; margin: 25px 0; font-family: 'Times New Roman', serif; font-style: italic; display: flex; align-items: center; justify-content: center;">
+    
+    θ<sub>new</sub> &nbsp;=&nbsp; θ<sub>old</sub> &nbsp;−&nbsp; α &nbsp;×&nbsp;
+    
+    <div style="display: inline-block; vertical-align: middle; text-align: center; margin-left: 5px;">
+        <div style="border-bottom: 1px solid black; padding: 0 5px;">∂J(θ)</div>
+        <div style="padding: 0 5px;">∂θ</div>
+    </div>
+
+</div>
+
+    <p>Gdje je:</p>
+    <ul>
+        <li>θ<sub>new</sub>: Vrijednost težine nakon ažuriranja</li>
+        <li>θ<sub>old</sub>: Trenutna vrijednost težine prije ažuriranja</li>
+        <li>α : Stopa učenja</li>
+        <li>
+    <div style="display: inline-block; vertical-align: middle; text-align: center; margin-right: 10px;">
+        <div style="border-bottom: 1px solid black; padding: 0 5px;">∂J(θ)</div>
+        <div>∂θ</div>
+    </div>
+    : Gradijent funkcije pogreške
+</li>
+    </ul>
+
+
+        <p>
+            Stopa učenja određuje veličinu koraka pri prilagodbi težina. Ako je stopa prevelika, model može preskočiti optimalno rješenje. Ako je premala, učenje može biti vrlo sporo. Postupnim ponavljanjem ovog procesa mreža sve bolje prilagođava svoje parametre.
+        </p>
+
+        <h4>Epochs i ponavljanje procesa</h4>
+        <p>
+            Proces učenja neuronske mreže ne događa se samo jednom, već se taj cijeli postupak ponavlja velik broj puta.
+            Jedan potpuni prolazak kroz skup podataka naziva se epoha (epoch). Tijekom svake epohe mreža poboljšava svoje težine i smanjuje pogrešku.
+            Broj epoha ovisi o složenosti problema i količini podataka.
+        </p>
+    </div>
+</section>
+<section id="primjena">
+    <h2>8. Primjene deep learninga</h2>
+    <div class="info-box">
+        <p>
+            Deep learning danas ima vrlo važnu ulogu u modernoj tehnologiji te njegova primjena raste iz godine u godinu.
+        </p>
+
+        <p>Najvažnije primjene:</p>
+        <ul>
+            <li><strong>Prepoznavanje slika</strong> - koristi se za prepoznavanje lica, objekata i različitih uzoraka na slikama.</li>
+            <li><strong>Medicina</strong> - pomaže liječnicima pri analizi rendgenskih snimki, CT-a i MRI-a.</li>
+            <li><strong>Autonomna vozila</strong> - automobili koriste deep learning za prepoznavanje prometnih znakova, pješaka, prepreka…</li>
+            <li><strong>Chatbotovi</strong> - mogu analizirati pitanja korisnika i dati odgovore.</li>
+            <li><strong>Preporuke sadržaja</strong> - platforme poput Netflix-a ili Spotify-a koriste deep learning za preporuke sadržaja.</li>
+        </ul>
+
+        <p>
+            Prednost ovih sustava je što s vremenom postaju sve bolji jer stalno uče iz novih podataka.
+        </p>
+    </div>
+</section>
+
+<section id="prednosti-nedostaci">
+    <h2>9. Prednosti i nedostaci deep learninga</h2>
+    <div class="info-box">
+        <h3>Prednosti</h3>
+        <ul>
+            <li>Visoka točnost</li>
+            <li>Automatsko učenje obrazaca - sustav sam pronalazi važne informacije u podacima.</li>
+            <li>Rad s velikim količinama podataka</li>
+            <li>Primjena u mnogim područjima</li>
+            <li>Automatizacija procesa - smanjuje potrebu za ručnim radom.</li>
+        </ul>
+
+        <h3>Nedostaci</h3>
+        <ul>
+            <li>Potreba za velikom količinom podataka - bez dovoljno podataka model ne može kvalitetno učiti.</li>
+            <li>Velika potrošnja računalnih resursa</li>
+            <li>Dugo vrijeme treniranja - neki modeli treniraju se satima ili danima.</li>
+            <li>Teško razumijevanje rezultata - iako znamo da mreža radi, često ne možemo točno objasniti zašto je donijela baš tu odluku.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="buducnost">
+    <h2>10. Budućnost deep learninga</h2>
+    <div class="info-box">
+        <p>
+            Budućnost deep learninga izgleda vrlo obećavajuće s obzirom na to da njegov razvoj ubrzano napreduje.
+        </p>
+
+        <p>U budućnosti se može očekivati:</p>
+        <ul>
+            <li>sve bolju preciznost modela</li>
+            <li>brže učenje modela</li>
+            <li>veću primjenu u svakodnevnom životu</li>
+            <li>naprednije virtualne asistente</li>
+            <li>razvoj pametnih robota</li>
+        </ul>
+
+        <p>
+            Jedan od najvećih ciljeva je razvoj <strong>AGI-a (Artificial General Intelligence)</strong>. AGI je umjetna inteligencija koja bi mogla učiti različite zadatke, razumjeti kontekst, prilagoditi se novim situacijama te koja bi mogla razmišljati sličnije čovjeku.
+        </p>
+
+        <p>
+            Međutim, razvoj donosi i izazove, poput privatnosti podataka, sigurnosti sustava, mogućnosti zloupotrebe te različita etička pitanja. Zbog toga je važno da se razvoj umjetne inteligencije odvija odgovorno i sigurno.
+        </p>
+    </div>
+</section>
+
+<section id="zakljucak">
+    <h2>11. Zaključak</h2>
+    <div class="info-box">
+        <p>
+            Umjetne neuronske mreže i deep learning predstavljaju važan dio razvoja moderne tehnologije i umjetne inteligencije. Kroz ovaj rad prikazali smo kako su se neuronske mreže razvijale, kako funkcioniraju i na koji način uče. Također smo vidjeli da postoje različite vrste neuronskih mreža koje se koriste za različite zadatke, poput prepoznavanja slika, obrade teksta i analize podataka.
+        </p>
+
+        <p>
+            Deep learning je danas već toliko prisutan u svakodnevnom životu, iako toga često nismo ni svjesni. Koristi se u raznim aplikacijama za prevođenje, sustavima za prepoznavanje lica, preporukama sadržaja na različitim platformama...
+        </p>
+
+        <p>
+            Njihov način rada temelji se na unosu podataka, njihovom obrađivanju te samostalnom učenju mreže i ispravljanju njenih pogrešaka, što im omogućuje da s vremenom daju sve točnije rezultate.
+        </p>
+
+        <p>
+            Naravno, uz brojne prednosti, ova tehnologija ima i nedostatke, poput velike potrebe za podacima i računalnim resursima, ali njezin razvoj ide vrlo brzo i očekuje se još šira primjena u budućnosti.
+        </p>
+
+        <p>
+            Možemo zaključiti da će umjetne neuronske mreže i deep learning imati sve važniju ulogu u razvoju tehnologije i svakodnevnog života.
+        </p>
+    </div>
+</section>
+
+<section id="literatura" style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #eee;">
+    <h2>Literatura</h2>
+    <ol type="a" style="line-height: 1.6; color: #333;">
+        <li>
+            CARNET (Hrvatska akademska i istraživačka mreža). Umjetna inteligencija – početak, razvoj i budući izazovi: Priručnik za webinar o primjeni novih tehnologija u obrazovanju, 
+            <a href="https://edutorij-admin-api.carnet.hr/api/files/9e500a28-4232-4e4c-b181-cb9ae63dae2c/download/4446785/Umjetna%20inteligencija%20-%20pocetak%20razvoj%20i%20buduci%20izazovi.pdf" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno 3.5.2026.)
+        </li>
+        <li>
+            Copeland, B. J. History of artificial intelligence: Connectionism. Encyclopedia Britannica, 
+            <a href="https://www.britannica.com/science/history-of-artificial-intelligence/Connectionism" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 4.5.2026.)
+        </li>
+        <li>
+            DigitalOcean Community. Tutorials and Community Resources, 
+            <a href="https://www.digitalocean.com/community/tutorials" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 3.5.2026.)
+        </li>
+        <li>
+            Dejanović, I., Jelić, Š. Z. Osvježimo znanje: Umjetne neuronske mreže. Kemija u industriji, 68 (5-6), str. 219–220, 2019.
+        </li>
+        <li>
+            GeeksforGeeks. Deep Learning Tutorial, 
+            <a href="https://www.geeksforgeeks.org/deep-learning/introduction-deep-learning/" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 3.5.2026.)
+        </li>
+        <li>
+            Hrvatska enciklopedija, Strojno učenje, 
+            <a href="https://enciklopedija.hr/clanak/strojno-ucenje" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 3.5.2026.)
+        </li>
+        <li>
+            Hrvatska enciklopedija, Neuronska mreža, 
+            <a href="https://www.enciklopedija.hr/clanak/neuronska-mreza" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 3.5.2026.)
+        </li>
+        <li>
+            Hrvatska enciklopedija, Umjetna inteligencija, 
+            <a href="https://www.enciklopedija.hr/clanak/umjetna-inteligencija" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 3.5.2026.)
+        </li>
+        <li>
+            LibreTexts Biology. How Neurons Communicate – Synaptic Plasticity. Boundless Biology, 
+            <a href="https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/35%3A_The_Nervous_System/35.08%3A__How_Neurons_Communicate_-_Synaptic_Plasticity" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 3.5.2026.)
+        </li>
+        <li>
+            Sveučilište u Zagrebu, Fakultet elektrotehnike i računarstva. Uvod u umjetnu inteligenciju: Umjetne neuronske mreže (predavanje), 
+            <a href="https://www.fer.unizg.hr/_download/repository/01-Uvod-1s.pdf" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 5.5.2026.)
+        </li>
+        <li>
+            Sveučilište u Zagrebu, Fakultet elektrotehnike i računarstva. Umjetne neuronske mreže (nastavni materijal), 
+            <a href="https://www.fer.unizg.hr/_download/repository/UmjetneNeuronskeMreze.pdf" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 3.5.2026.)
+        </li>
+        <li>
+            Žuanović, L. (2014). Umjetne neuronske mreže (Seminarski rad). Sveučilište u Zagrebu, Fakultet elektrotehnike i računarstva, 
+            <a href="https://www.zemris.fer.hr/~yeti/studenti/Seminar_1/2014/Zuanovic_Luka/seminar%5B201%5D.pdf" target="_blank" style="color: #2980b9; text-decoration: none;">URL</a> 
+            (pristupljeno: 5.5.2026.)
+        </li>
+    </ol>
+</section>
+
+</body>
+</html>
